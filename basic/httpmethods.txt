@@ -1,0 +1,6 @@
+get req: to retrive
+post method: sending data 
+PATCH: partiallly updating data (id)
+PUT: updating data all the data is 
+DELETE: to erase the data 
+options: 

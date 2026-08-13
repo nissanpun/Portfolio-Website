@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+
+<style>
+    .about-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-container h2 {
+        color: #2c3e50;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    .about-container h3 {
+        color: #3498db;
+        margin-top: 25px;
+    }
+
+    .about-container p {
+        color: #555;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .skill {
+        background-color: #3498db;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="about-container">
+
+    <h2>About Me 👋</h2>
+
+    <p>
+        Hi! I'm {{ details.first_name }} {{ details.last_name }}.
+        I'm a beginner backend developer who is currently learning
+        how to build web applications and understand how things work
+        behind the scenes.
+    </p>
+
+    <p>
+        I'm currently focusing on Python and Django. I enjoy learning
+        by building projects, solving problems, and experimenting with
+        different ideas. I'm still learning, so this portfolio is also
+        a place where I can track my progress and improve my skills.
+    </p>
+
+    <h3>What I'm Learning 💻</h3>
+
+    <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Django</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Git</span>
+    </div>
+
+    <h3>My Goal 🚀</h3>
+
+    <p>
+        My goal is to become a better backend developer by building
+        real-world projects and continuously improving my programming
+        skills. I want to understand not just how to write code,
+        but how complete applications work from the frontend to
+        the backend and database.
+    </p>
+
+    <h3>Currently Working On 🔨</h3>
+
+    <p>
+        I'm currently working on my Django projects and this portfolio.
+        There is still a lot for me to learn, but I'm enjoying the
+        process and improving one project at a time.
+    </p>
+
+</div>
+
+{% endblock %}
+```

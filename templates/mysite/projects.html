@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Projects{% endblock %}
+
+{% block content %}
+
+<style>
+    .projects-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .projects-container h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .intro {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .project-card {
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .project-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .project-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 6px 12px;
+        background-color: #f39c12;
+        color: white;
+        border-radius: 15px;
+        font-size: 13px;
+    }
+
+    .tech {
+        margin-top: 15px;
+        color: #3498db;
+        font-size: 14px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="projects-container">
+
+    <h2>My Projects 💻</h2>
+
+    <p class="intro">
+        Here are some of the projects I'm currently working on
+        while learning backend development.
+    </p>
+
+    <div class="projects">
+
+        <!-- Perfume E-commerce -->
+        <div class="project-card">
+
+            <div class="project-icon">🌸</div>
+
+            <h3>Perfume E-commerce</h3>
+
+            <p>
+                I'm currently building a perfume e-commerce website.
+                The project focuses on creating an online store where
+                users can browse perfumes, view product details, and
+                eventually purchase products.
+            </p>
+
+            <p class="tech">
+                Technologies: Python, Django, HTML, CSS, SQL
+            </p>
+
+            <span class="status">
+                🚧 Currently Working On
+            </span>
+
+        </div>
+
+
+        <!-- Gym Tracking -->
+        <div class="project-card">
+
+            <div class="project-icon">🏋️</div>
+
+            <h3>Gym Tracking System</h3>
+
+            <p>
+                I'm also working on a gym tracking system that will
+                help users keep track of their workouts, exercises,
+                progress, and other fitness-related information.
+            </p>
+
+            <p class="tech">
+                Technologies: Python, Django, HTML, CSS, SQL
+            </p>
+
+            <span class="status">
+                🚧 Currently Working On
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

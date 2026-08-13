@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}My Portfolio{% endblock %}
+
+{% block content %}
+
+<style>
+/* Basic page setup */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Center everything in a box */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Profile picture */
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 20px auto;
+    object-fit: cover;
+}
+
+/* Emoji profile picture */
+.emoji-profile {
+    background-color: #eaf0f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Skills list */
+ul.skills {
+    list-style: none;
+    padding: 0;
+}
+
+ul.skills li {
+    background: #eaf0f6;
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* Project card */
+.project {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid #2c3e50;
+}
+
+/* Contact links */
+.contact a {
+    display: inline-block;
+    margin: 10px;
+    text-decoration: none;
+    color: white;
+    background: #2c3e50;
+    padding: 8px 16px;
+    border-radius: 5px;
+}
+
+.contact a:hover {
+    background: #1a252f;
+}
+
+.contact {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #888;
+    font-size: 14px;
+}
+</style>
+
+<div class="container">
+
+
+    <div class="profile-pic emoji-profile">
+        👨‍💻
+    </div>
+
+
+
+<!-- Name -->
+<h1>
+    {{ details.first_name }} {{ details.last_name }}
+</h1>
+
+<p style="text-align:center;">
+    Web Developer | Backend | Student
+</p>
+
+
+<!-- About Section -->
+<h2>About Me</h2>
+
+<p>
+    Hi! I'm {{ details.first_name }} {{ details.last_name }}.
+    I'm learning backend and this page is not fully finished.
+</p>
+
+
+<!-- Profile Details -->
+<h2>My Details</h2>
+
+<p>
+    <strong>Email:</strong>
+    {{ details.email }}
+</p>
+
+<p>
+    <strong>Phone:</strong>
+    {{ details.phone }}
+</p>
+
+<p>
+    <strong>Address:</strong>
+    {{ details.address }}
+</p>
+
+
+<!-- Skills Section -->
+<h2>My Skills</h2>
+
+<ul class="skills">
+    <li>Python</li>
+    <li>Django</li>
+    <li>Backend</li>
+</ul>
+
+
+<!-- Qualifications -->
+<h2>My Qualifications</h2>
+
+{% for q in qualifications %}
+
+    <div class="project">
+
+        <h3>
+            {{ q.title }}
+        </h3>
+
+        <p>
+            <strong>Institution:</strong>
+            {{ q.institution }}
+        </p>
+
+        <p>
+            {{ q.startDate }}
+            -
+            {% if q.endDate %}
+                {{ q.endDate }}
+            {% else %}
+                Present
+            {% endif %}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+<!-- Experience -->
+<h2>My Experience</h2>
+
+{% for e in experiences %}
+
+    <div class="project">
+
+        <h3>
+            {{ e.position }}
+        </h3>
+
+        <p>
+            <strong>Company:</strong>
+            {{ e.company }}
+        </p>
+
+        <p>
+            <strong>Skills:</strong>
+            {{ e.skills }}
+        </p>
+
+        <p>
+            {{ e.startDate }}
+            -
+            {% if e.endDate %}
+                {{ e.endDate }}
+            {% else %}
+                Present
+            {% endif %}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+<!-- Certifications -->
+<h2>My Certifications</h2>
+
+{% for c in certifications %}
+
+    <div class="project">
+
+        <h3>
+            {{ c.title }}
+        </h3>
+
+        <p>
+            <strong>Institution:</strong>
+            {{ c.institution }}
+        </p>
+
+        <p>
+            <strong>Year:</strong>
+            {{ c.year }}
+        </p>
+
+        <p>
+            <strong>Organization:</strong>
+            {{ c.organization }}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+<!-- Contact Section -->
+<h2>Contact Me</h2>
+
+<div class="contact">
+
+    <a
+        href="https://github.com/nissanpun"
+        target="_blank"
+    >
+        🐙 GitHub
+    </a>
+
+</div>
+
+
+
+
+</div>
+
+{% endblock %}
