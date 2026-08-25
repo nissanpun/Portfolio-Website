@@ -1,288 +1,422 @@
 {% extends "base.html" %}
 
-{% block title %}My Portfolio{% endblock %}
+{% block title %}{{ details.first_name }} {{ details.last_name }} — Portfolio{% endblock %}
 
 {% block content %}
 
 <style>
-/* Basic page setup */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
-    color: #333;
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #0d1117;
+    --bg-panel: #141b26;
+    --bg-inset: #0a0f16;
+    --border: #232d3d;
+    --text: #e6edf3;
+    --text-muted: #7c8ba1;
+    --accent: #5eead4;
+    --accent-dim: #2f4a45;
+    --amber: #f5b942;
+    --red: #ff6b6b;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* Center everything in a box */
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--sans);
+    background: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(94, 234, 212, 0.06), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.05), transparent 35%);
+    margin: 0;
+    padding: 56px 20px;
+    color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+
 .container {
     max-width: 700px;
     margin: 0 auto;
-    background: white;
-    padding: 30px;
+}
+
+/* ---- Terminal window hero ---- */
+.terminal {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
 }
 
-/* Profile picture */
-.profile-pic {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    display: block;
-    margin: 0 auto 20px auto;
-    object-fit: cover;
-}
-
-/* Emoji profile picture */
-.emoji-profile {
-    background-color: #eaf0f6;
+.terminal-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 70px;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-inset);
+    border-bottom: 1px solid var(--border);
 }
 
-h1 {
-    text-align: center;
-    color: #2c3e50;
+.terminal-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+.terminal-dot.red { background: #ff5f56; }
+.terminal-dot.amber { background: #ffbd2e; }
+.terminal-dot.green { background: #27c93f; }
+
+.terminal-title {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
 }
 
-h2 {
-    color: #2c3e50;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 8px;
-    margin-top: 30px;
+.terminal-body {
+    padding: 32px 34px 36px;
 }
 
-p {
-    line-height: 1.6;
+.prompt-line {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 6px 0;
+}
+.prompt-line .sym { color: var(--accent); }
+
+.hero-name {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 40px);
+    margin: 4px 0 6px 0;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+.hero-name .cursor {
+    display: inline-block;
+    width: 10px;
+    height: 0.85em;
+    background: var(--accent);
+    margin-left: 6px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: -2px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-tagline {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin: 0 0 22px 0;
+}
+.hero-tagline::before { content: "// "; color: var(--text-muted); }
+
+.about-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #c3ccd8;
+    margin: 0;
+    border-left: 2px solid var(--accent-dim);
+    padding-left: 16px;
 }
 
-/* Skills list */
+/* ---- Section headers ---- */
+h2.section-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-transform: none;
+    margin: 44px 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+h2.section-title::before {
+    content: "#";
+    color: var(--accent);
+    font-weight: 800;
+}
+h2.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ---- Details as key: value pairs ---- */
+.kv-block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 20px;
+}
+.kv-row {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+.kv-row:last-child { border-bottom: none; }
+.kv-key { color: var(--text-muted); min-width: 90px; }
+.kv-val { color: var(--text); word-break: break-word; }
+
+/* ---- Skills as badges ---- */
 ul.skills {
     list-style: none;
     padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
-
 ul.skills li {
-    background: #eaf0f6;
-    display: inline-block;
-    padding: 6px 14px;
-    margin: 5px;
-    border-radius: 20px;
-    font-size: 14px;
-}
-
-/* Project card */
-.project {
-    background: #f9f9f9;
-    padding: 15px;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    border-left: 4px solid #2c3e50;
-}
-
-/* Contact links */
-.contact a {
-    display: inline-block;
-    margin: 10px;
-    text-decoration: none;
-    color: white;
-    background: #2c3e50;
-    padding: 8px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(94, 234, 212, 0.25);
+    padding: 6px 13px;
     border-radius: 5px;
 }
+ul.skills li::before { content: "$ "; opacity: 0.6; }
 
-.contact a:hover {
-    background: #1a252f;
+/* ---- Record cards (qualifications / experience / certs) ---- */
+.record {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: border-color 0.15s ease;
+}
+.record:hover { border-color: var(--accent-dim); }
+
+.record-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
 }
 
-.contact {
-    text-align: center;
-    margin-top: 20px;
+.record h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 600;
+    font-family: var(--sans);
 }
 
-/* Footer */
-footer {
+.status-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.status-tag.active {
+    color: var(--amber);
+    background: rgba(245, 185, 66, 0.12);
+    border: 1px solid rgba(245, 185, 66, 0.3);
+}
+.status-tag.done {
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(94, 234, 212, 0.25);
+}
+
+.record p {
+    margin: 3px 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+}
+.record p strong { color: #a9b4c4; font-weight: 500; }
+
+.record .date-range {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* ---- Contact ---- */
+.contact-block {
+    margin-top: 44px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+}
+.contact-cmd {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 14px 0;
+}
+.contact-cmd .sym { color: var(--accent); }
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+.contact-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+footer.page-footer {
     text-align: center;
     margin-top: 30px;
-    color: #888;
-    font-size: 14px;
+    color: #4a5568;
+    font-family: var(--mono);
+    font-size: 11.5px;
+}
+
+@media (max-width: 560px) {
+    .terminal-body { padding: 24px 20px 28px; }
+    .kv-row { flex-direction: column; gap: 2px; }
+    .kv-key { min-width: 0; }
 }
 </style>
 
 <div class="container">
 
-
-    <div class="profile-pic emoji-profile">
-        👨‍💻
+    <div class="terminal">
+        <div class="terminal-bar">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot amber"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">~/{{ details.first_name|lower }}-{{ details.last_name|lower }} — portfolio.sh</span>
+        </div>
+        <div class="terminal-body">
+            <p class="prompt-line"><span class="sym">$</span> whoami</p>
+            <h1 class="hero-name">{{ details.first_name }} {{ details.last_name }}<span class="cursor"></span></h1>
+            <p class="hero-tagline">backend developer · python &amp; django · always learning</p>
+            <p class="about-text">
+                Hi, I'm {{ details.first_name }}. I build things on the backend and I'm
+                still growing this page as I go &mdash; consider it a work in progress,
+                same as the rest of my stack.
+            </p>
+        </div>
     </div>
 
-
-
-<!-- Name -->
-<h1>
-    {{ details.first_name }} {{ details.last_name }}
-</h1>
-
-<p style="text-align:center;">
-    Web Developer | Backend | Student
-</p>
-
-
-<!-- About Section -->
-<h2>About Me</h2>
-
-<p>
-    Hi! I'm {{ details.first_name }} {{ details.last_name }}.
-    I'm learning backend and this page is not fully finished.
-</p>
-
-
-<!-- Profile Details -->
-<h2>My Details</h2>
-
-<p>
-    <strong>Email:</strong>
-    {{ details.email }}
-</p>
-
-<p>
-    <strong>Phone:</strong>
-    {{ details.phone }}
-</p>
-
-<p>
-    <strong>Address:</strong>
-    {{ details.address }}
-</p>
-
-
-<!-- Skills Section -->
-<h2>My Skills</h2>
-
-<ul class="skills">
-    <li>Python</li>
-    <li>Django</li>
-    <li>Backend</li>
-</ul>
-
-
-<!-- Qualifications -->
-<h2>My Qualifications</h2>
-
-{% for q in qualifications %}
-
-    <div class="project">
-
-        <h3>
-            {{ q.title }}
-        </h3>
-
-        <p>
-            <strong>Institution:</strong>
-            {{ q.institution }}
-        </p>
-
-        <p>
-            {{ q.startDate }}
-            -
-            {% if q.endDate %}
-                {{ q.endDate }}
-            {% else %}
-                Present
-            {% endif %}
-        </p>
-
+    <!-- Details -->
+    <h2 class="section-title">contact.json</h2>
+    <div class="kv-block">
+        <div class="kv-row">
+            <span class="kv-key">email</span>
+            <span class="kv-val">{{ details.email }}</span>
+        </div>
+        <div class="kv-row">
+            <span class="kv-key">phone</span>
+            <span class="kv-val">{{ details.phone }}</span>
+        </div>
+        <div class="kv-row">
+            <span class="kv-key">address</span>
+            <span class="kv-val">{{ details.address }}</span>
+        </div>
     </div>
 
-{% endfor %}
+    <!-- Skills -->
+    <h2 class="section-title">skills.txt</h2>
+    <ul class="skills">
+        <li>Python</li>
+        <li>Django</li>
+        <li>Backend</li>
+    </ul>
 
+    <!-- Qualifications -->
+    <h2 class="section-title">education/</h2>
+    {% for q in qualifications %}
+        <div class="record">
+            <div class="record-head">
+                <h3>{{ q.title }}</h3>
+                <span class="status-tag {% if q.end_date %}done{% else %}active{% endif %}">
+                    {% if q.end_date %}COMPLETE{% else %}IN PROGRESS{% endif %}
+                </span>
+            </div>
+            <p><strong>Institution:</strong> {{ q.institution }}</p>
+            <p class="date-range">
+                {{ q.start_date }} &rarr;
+                {% if q.end_date %}{{ q.end_date }}{% else %}present{% endif %}
+            </p>
+        </div>
+    {% endfor %}
 
-<!-- Experience -->
-<h2>My Experience</h2>
+    <!-- Experience -->
+    <h2 class="section-title">experience/</h2>
+    {% for e in experiences %}
+        <div class="record">
+            <div class="record-head">
+                <h3>{{ e.position }}</h3>
+                <span class="status-tag {% if e.end_date %}done{% else %}active{% endif %}">
+                    {% if e.end_date %}COMPLETE{% else %}ACTIVE{% endif %}
+                </span>
+            </div>
+            <p><strong>Company:</strong> {{ e.company }}</p>
+            <p><strong>Stack:</strong> {{ e.skills }}</p>
+            <p class="date-range">
+                {{ e.start_date }} &rarr;
+                {% if e.end_date %}{{ e.end_date }}{% else %}present{% endif %}
+            </p>
+        </div>
+    {% endfor %}
 
-{% for e in experiences %}
+    <!-- Certifications -->
+    <h2 class="section-title">certifications/</h2>
+    {% for c in certifications %}
+        <div class="record">
+            <div class="record-head">
+                <h3>{{ c.title }}</h3>
+                <span class="status-tag done">{{ c.year }}</span>
+            </div>
+            <p><strong>Institution:</strong> {{ c.institution }}</p>
+            <p><strong>Issued by:</strong> {{ c.organization }}</p>
+        </div>
+    {% endfor %}
 
-    <div class="project">
-
-        <h3>
-            {{ e.position }}
-        </h3>
-
-        <p>
-            <strong>Company:</strong>
-            {{ e.company }}
-        </p>
-
-        <p>
-            <strong>Skills:</strong>
-            {{ e.skills }}
-        </p>
-
-        <p>
-            {{ e.startDate }}
-            -
-            {% if e.endDate %}
-                {{ e.endDate }}
-            {% else %}
-                Present
-            {% endif %}
-        </p>
-
+    <!-- Contact -->
+    <div class="contact-block">
+        <p class="contact-cmd"><span class="sym">$</span> curl -X GET /contact</p>
+        <div class="contact-links">
+            <a href="https://github.com/nissanpun" target="_blank" rel="noopener">↗ github.com/nissanpun</a>
+        </div>
     </div>
 
-{% endfor %}
-
-
-<!-- Certifications -->
-<h2>My Certifications</h2>
-
-{% for c in certifications %}
-
-    <div class="project">
-
-        <h3>
-            {{ c.title }}
-        </h3>
-
-        <p>
-            <strong>Institution:</strong>
-            {{ c.institution }}
-        </p>
-
-        <p>
-            <strong>Year:</strong>
-            {{ c.year }}
-        </p>
-
-        <p>
-            <strong>Organization:</strong>
-            {{ c.organization }}
-        </p>
-
-    </div>
-
-{% endfor %}
-
-
-<!-- Contact Section -->
-<h2>Contact Me</h2>
-
-<div class="contact">
-
-    <a
-        href="https://github.com/nissanpun"
-        target="_blank"
-    >
-        🐙 GitHub
-    </a>
-
-</div>
-
-
-
+    <footer class="page-footer">// end of file</footer>
 
 </div>
 

@@ -33,7 +33,7 @@ class Experience(models.Model):
     
     start_date = models.DateField(blank=True, null=True)
     end_date = models.DateField(blank=True, null=True)
-    company = models.CharField(max_length=250)
+    company = models.CharField(max_length=250 ,blank=True, null=True)
     skills = models.TextField()
     position = models.CharField(max_length=250)
     is_current = models.BooleanField(default=False)

@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}About Me{% endblock %}
@@ -6,68 +5,154 @@
 {% block content %}
 
 <style>
-    .about-container {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 30px;
-        background-color: white;
-        border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap');
 
-    .about-container h2 {
-        color: #2c3e50;
-        border-bottom: 2px solid #eee;
-        padding-bottom: 10px;
-        margin-bottom: 20px;
-    }
+:root {
+    --bg: #0d1117;
+    --bg-panel: #141b26;
+    --bg-inset: #0a0f16;
+    --border: #232d3d;
+    --text: #e6edf3;
+    --text-muted: #7c8ba1;
+    --accent: #5eead4;
+    --accent-dim: #2f4a45;
+    --amber: #f5b942;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
 
-    .about-container h3 {
-        color: #3498db;
-        margin-top: 25px;
-    }
+* { box-sizing: border-box; }
 
-    .about-container p {
-        color: #555;
-        line-height: 1.7;
-        font-size: 16px;
-    }
+body {
+    font-family: var(--sans);
+    background: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(94, 234, 212, 0.06), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.05), transparent 35%);
+    margin: 0;
+    padding: 56px 20px;
+    color: var(--text);
+}
 
-    .skills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 15px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
 
-    .skill {
-        background-color: #3498db;
-        color: white;
-        padding: 8px 15px;
-        border-radius: 20px;
-        font-size: 14px;
-    }
+.about-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 38px 40px 44px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+
+.about-container h2 {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 22px 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.about-container h2::before { content: "#"; color: var(--accent); font-weight: 800; }
+
+.about-container h3 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    margin: 34px 0 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.about-container h3::before { content: "//"; color: var(--accent); font-weight: 700; }
+
+.about-container p {
+    color: #c3ccd8;
+    line-height: 1.75;
+    font-size: 15px;
+    margin: 0 0 14px 0;
+}
+
+.about-container p:first-of-type {
+    border-left: 2px solid var(--accent-dim);
+    padding-left: 16px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.skill {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(94, 234, 212, 0.25);
+    padding: 6px 13px;
+    border-radius: 5px;
+}
+.skill::before { content: "$ "; opacity: 0.6; }
+
+.status-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber);
+    background: rgba(245, 185, 66, 0.1);
+    border: 1px solid rgba(245, 185, 66, 0.25);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 6px;
+}
+.status-line .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+    animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+@media (max-width: 560px) {
+    .about-container { padding: 28px 22px 34px; }
+}
 </style>
 
 <div class="about-container">
 
-    <h2>About Me 👋</h2>
+    <h2>about.me</h2>
 
     <p>
-        Hi! I'm {{ details.first_name }} {{ details.last_name }}.
-        I'm a beginner backend developer who is currently learning
-        how to build web applications and understand how things work
-        behind the scenes.
+        Hi, I'm {{ details.first_name }} {{ details.last_name }}. I'm a beginner
+        backend developer currently learning how to build web applications
+        and understand how things work behind the scenes.
     </p>
 
     <p>
-        I'm currently focusing on Python and Django. I enjoy learning
-        by building projects, solving problems, and experimenting with
-        different ideas. I'm still learning, so this portfolio is also
-        a place where I can track my progress and improve my skills.
+        I'm focused on Python and Django right now. I learn best by building
+        projects, solving problems, and experimenting with ideas &mdash; and
+        this portfolio doubles as a place to track that progress.
     </p>
 
-    <h3>What I'm Learning 💻</h3>
+    <h3>stack</h3>
 
     <div class="skills">
         <span class="skill">Python</span>
@@ -76,25 +161,28 @@
         <span class="skill">Git</span>
     </div>
 
-    <h3>My Goal 🚀</h3>
+    <h3>goal</h3>
 
     <p>
         My goal is to become a better backend developer by building
-        real-world projects and continuously improving my programming
-        skills. I want to understand not just how to write code,
-        but how complete applications work from the frontend to
-        the backend and database.
+        real-world projects and continuously improving my skills. I want
+        to understand not just how to write code, but how complete
+        applications work end to end &mdash; frontend, backend, and database.
     </p>
 
-    <h3>Currently Working On 🔨</h3>
+    <h3>status</h3>
 
     <p>
         I'm currently working on my Django projects and this portfolio.
-        There is still a lot for me to learn, but I'm enjoying the
-        process and improving one project at a time.
+        There's still a lot to learn, but I'm enjoying the process and
+        improving one project at a time.
     </p>
+
+    <div class="status-line">
+        <span class="dot"></span>
+        IN PROGRESS &mdash; building &amp; learning
+    </div>
 
 </div>
 
 {% endblock %}
-```

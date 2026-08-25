@@ -18,7 +18,6 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.urls import path
 from mysite.views import home, about, CV, projects
-from post.views import blog, blogdlt
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -27,8 +26,6 @@ urlpatterns = [
     path('', home),
     path('about/', about),
     path('CV/', CV),
-    path('blog/', blog, name='blog'),
-    path('blog/<int:id>/', blogdlt, name='blogdlt'),
     path('projects/', projects),
     path('admin/', admin.site.urls),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
